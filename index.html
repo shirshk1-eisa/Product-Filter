@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#f2f6ff;padding:20px}
+h2{color:#1f3c88;margin-bottom:15px}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+select{padding:10px;font-size:16px;border-radius:6px;
+border:1px solid #cbd5ff;background:#fff}
+.grid{display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;margin-top:20px}
+.card{background:#fff;border:1px solid #e0e7ff;
+padding:28px;border-radius:12px;
+text-align:center;font-size:18px;transition:.3s}
+.card:hover{transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,0,0,.1)}
+</style>
+</head>
+<body>
+
+<h2>Product Filter – Books</h2>
+
+<div class="controls">
+<select id="genre" onchange="update()">
+<option value="all">All Genres</option>
+<option value="fiction">Fiction</option>
+<option value="education">Education</option>
+<option value="fantasy">Fantasy</option>
+</select>
+
+<select id="sort" onchange="update()">
+<option value="none">Sort by Price</option>
+<option value="low">Low to High</option>
+<option value="high">High to Low</option>
+</select>
+</div>
+
+<div class="grid" id="list"></div>
+
+<script>
+let books=[
+{name:"The Alchemist",price:300,genre:"fiction"},
+{name:"To Kill a Mockingbird",price:350,genre:"fiction"},
+{name:"1984",price:320,genre:"fiction"},
+{name:"Pride and Prejudice",price:280,genre:"fiction"},
+
+{name:"Physics Basics",price:500,genre:"education"},
+{name:"Learn JavaScript",price:600,genre:"education"},
+{name:"Introduction to Algorithms",price:750,genre:"education"},
+{name:"Clean Code",price:650,genre:"education"},
+
+{name:"Harry Potter",price:450,genre:"fantasy"},
+{name:"The Hobbit",price:420,genre:"fantasy"},
+{name:"The Lord of the Rings",price:800,genre:"fantasy"},
+{name:"Game of Thrones",price:700,genre:"fantasy"}
+];
+
+function update(){
+let g=genre.value,s=sort.value;
+let data=books.filter(b=>g=="all"||b.genre==g);
+if(s=="low")data.sort((a,b)=>a.price-b.price);
+if(s=="high")data.sort((a,b)=>b.price-a.price);
+list.innerHTML="";
+data.forEach(b=>{
+list.innerHTML+=`<div class="card">${b.name}<br>₹${b.price}</div>`;
+});
+}
+update();
+</script>
+
+</body>
+</html>
